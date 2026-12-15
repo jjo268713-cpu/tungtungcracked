@@ -65,6 +65,7 @@ The APK is not bundled, so this repository cannot perform an on-device install t
 ## Known limitations
 
 - No official WebGL/HTML5 build of Granny Legacy Mobile exists; the bundled port is a separate, from-scratch fan reimplementation, not a conversion of the APK.
+- The port implements a focused slice of the loop (exploration, stealth, hiding, item collection, front-door and car escapes); it is not a feature-complete replacement for the commercial game.
 - Chromebooks without Android app support cannot run the APK natively.
 - Managed devices may block unknown-source installs or ADB.
 - Version numbers and menu labels change between game builds; the guide avoids promising exact UI labels.

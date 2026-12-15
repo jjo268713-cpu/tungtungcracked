@@ -336,7 +336,8 @@ export class GameSession {
       copy: 'Five days. Four ways out. One house that is very interested in keeping you inside. After starting, click the game area to capture the mouse (or use the touch controls).',
       stats: [
         { label: 'Reference build', value: 'Mobile 1.3.3' },
-        { label: 'Controls', value: 'WASD · Mouse · E · F · Space' }
+        { label: 'Controls', value: 'WASD · Mouse · E · F · Space' },
+        { label: 'Nature', value: 'Fan-made browser demo' }
       ],
       actions: [
         { label: 'Start playing', primary: true, onClick: () => this.begin() },

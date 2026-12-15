@@ -34,7 +34,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000/game/>. Controls: WASD to move, mouse to look, `E` interact, `F` disarm bear traps, `Space` drop, `C` crouch, `R` hide, `Esc` pause. Touch devices get a virtual joystick, a look pad, and action buttons.
 
-The port is deliberately modest: procedural canvas textures, no external art or audio files, and a capped pixel ratio so it stays usable on Chromebook-class hardware.
+The port is deliberately modest: procedural canvas textures, no external art or audio files, and a capped pixel ratio so it stays usable on Chromebook-class hardware. It is a focused slice of the loop — exploration, stealth, hiding, item collection, and the two escape routes — rather than the full commercial game's coin shop, holiday variants, or every scripted sequence.
 
 ## Run locally
 
