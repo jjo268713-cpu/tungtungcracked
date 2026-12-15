@@ -16,6 +16,7 @@ const dialog = document.querySelector('#add-dialog');
 const form = document.querySelector('#add-form');
 const playerDialog = document.querySelector('#player-dialog');
 const player = document.querySelector('#video-player');
+let currentVideoUrl = null;
 
 function loadLibrary() {
   try {
@@ -35,8 +36,9 @@ function persist() {
 }
 function safeMediaUrl(value) {
   try {
-    const url = new URL(value);
-    return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
+    const candidate = /^[a-z][a-z0-9+.-]*:/i.test(value) ? value : `https://${value}`;
+    const url = new URL(candidate);
+    return ['https:', 'http:'].includes(url.protocol) && url.hostname ? url.href : null;
   } catch {
     return null;
   }
@@ -70,9 +72,13 @@ function render() {
     poster.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); playItem(item); } });
     const row = document.createElement('div'); row.className = 'card-row';
     const cardTitle = document.createElement('span'); cardTitle.className = 'card-title'; cardTitle.textContent = item.title;
+    const actions = document.createElement('span'); actions.className = 'card-actions';
+    const openSource = document.createElement('button'); openSource.className = 'source-button'; openSource.type = 'button'; openSource.textContent = '↗'; openSource.title = 'Open the original video or watch page'; openSource.setAttribute('aria-label', `Open source page for ${item.title}`);
+    openSource.addEventListener('click', () => window.open(item.url, '_blank', 'noopener,noreferrer'));
     const favorite = document.createElement('button'); favorite.className = `favorite-button${item.favorite ? ' saved' : ''}`; favorite.type = 'button'; favorite.textContent = item.favorite ? '♥' : '♡'; favorite.setAttribute('aria-label', item.favorite ? `Remove ${item.title} from saved` : `Save ${item.title}`);
     favorite.addEventListener('click', () => { item.favorite = !item.favorite; persist(); render(); });
-    row.append(cardTitle, favorite);
+    actions.append(openSource, favorite);
+    row.append(cardTitle, actions);
     const meta = document.createElement('div'); meta.className = 'card-meta'; meta.textContent = `${item.type === 'series' ? 'SERIES' : 'MOVIE'}${item.year ? ` · ${item.year}` : ''}`;
     card.append(poster, row, meta);
     if (item.note) { const note = document.createElement('div'); note.className = 'card-note'; note.textContent = item.note; card.append(note); }
@@ -87,23 +93,31 @@ function render() {
     empty.querySelector('p').textContent = 'Try a different search or filter, or add a new video to your library.';
   } else {
     empty.querySelector('h3').textContent = 'Your screen is all yours.';
-    empty.querySelector('p').textContent = 'Add a direct video link that you have permission to play. Your collection is saved in this browser.';
+    empty.querySelector('p').textContent = 'Save direct video files or watch-page links. Your collection is stored in this browser.';
   }
 }
 function openAdd() { document.querySelector('#form-error').textContent = ''; dialog.showModal(); }
 function playItem(item) {
   const url = safeMediaUrl(item.url);
-  if (!url) { window.alert('This saved video URL is invalid. Edit or remove it and add a valid HTTP(S) video link.'); return; }
+  if (!url) { window.alert('This saved URL is invalid. Add a valid HTTP(S) video or watch-page link.'); return; }
+  currentVideoUrl = url;
   document.querySelector('#player-title').textContent = item.title;
+  document.querySelector('#player-message').textContent = 'Direct playback depends on browser format support and the video host.';
   player.src = url;
   playerDialog.showModal();
   player.play().catch(() => {});
 }
-function closePlayer() { player.pause(); player.removeAttribute('src'); player.load(); playerDialog.close(); }
+function closePlayer() { player.pause(); player.removeAttribute('src'); player.load(); currentVideoUrl = null; playerDialog.close(); }
+player.addEventListener('error', () => {
+  if (currentVideoUrl) document.querySelector('#player-message').textContent = 'This URL is not playable as a direct media file here. Use “Open source page” to visit the original site.';
+});
+document.querySelector('#open-source').addEventListener('click', () => {
+  if (currentVideoUrl) window.open(currentVideoUrl, '_blank', 'noopener,noreferrer');
+});
 document.querySelectorAll('#open-add,#hero-add,#empty-add').forEach(button => button.addEventListener('click', openAdd));
 document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
 document.querySelector('#close-player').addEventListener('click', closePlayer);
-playerDialog.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); });
+playerDialog.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); currentVideoUrl = null; });
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 playerDialog.addEventListener('click', event => { if (event.target === playerDialog) closePlayer(); });
 document.querySelector('#search').addEventListener('input', event => { searchTerm = event.target.value.trim(); render(); });
@@ -118,7 +132,7 @@ form.addEventListener('submit', event => {
   const url = safeMediaUrl(String(data.get('url') || '').trim());
   const error = document.querySelector('#form-error');
   if (!title) { error.textContent = 'Enter a title.'; return; }
-  if (!url) { error.textContent = 'Enter a valid HTTP or HTTPS video URL.'; return; }
+  if (!url) { error.textContent = 'Enter a valid HTTP or HTTPS video or watch-page URL.'; return; }
   const item = { id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`, title, url, type: data.get('type') === 'series' ? 'series' : 'movie', year: String(data.get('year') || '').trim(), note: String(data.get('note') || '').trim(), favorite: false };
   library.unshift(item);
   if (!persist()) { library.shift(); error.textContent = 'Browser storage is full or unavailable. Remove some saved videos and try again.'; return; }

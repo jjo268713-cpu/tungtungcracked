@@ -1,6 +1,6 @@
 # FRAME — personal video library
 
-A lightweight, static video-library website. It includes a direct integration for Vidrock's publicly documented movie/TV catalog routes and embed URL patterns, plus a personal collection for direct HTTP(S) video URLs. Personal items are stored in the current browser's local storage. Vidrock is an independent upstream service; availability, CORS, embedding permission, and playable content are controlled by Vidrock.
+A lightweight, static video-library website. It includes a direct integration for Vidrock's publicly documented movie/TV catalog routes and embed URL patterns, plus a personal collection for HTTP(S) video file and watch-page URLs. Personal items are stored in the current browser's local storage. Vidrock is an independent upstream service; availability, CORS, embedding permission, and playable content are controlled by Vidrock.
 
 ## Run locally
 
@@ -18,8 +18,8 @@ The included workflow publishes the repository root on pushes to `main` and via 
 
 ## Playback notes
 
-- Only direct video files/streams that your browser can play are supported; embedded provider pages are not.
-- MP4 and WebM are the intended formats. Codec support varies by browser and device.
+- Any absolute or scheme-less HTTP(S) video/watch-page URL can be saved. Direct media files may play in-browser; if they do not, use the card's external-link action to open the original page.
+- MP4 and WebM are the intended direct-play formats. Codec support varies by browser and device.
 - HLS playback is not bundled. It works only where the browser natively supports the stream format.
 - A host can prevent browser playback through access controls or cross-origin restrictions. The site cannot override those restrictions.
 - The documented Vidrock list endpoints returned 404, and a documented example embed reported unavailable content when checked on 2026-12-15. The site shows these upstream failures instead of fabricating data.
