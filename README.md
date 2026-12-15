@@ -66,16 +66,13 @@ The tests do not download or execute the game APK. They validate the guide's log
 
 ## Deploy to GitHub Pages
 
-1. Push this branch to the repository.
-2. In the repository settings, open **Pages**.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. Push again (or run the workflow manually). The included workflow at `.github/workflows/pages.yml` uploads the site and deploys it.
+Pages is enabled for this repository with **GitHub Actions** as the source. The workflow at `.github/workflows/pages.yml` runs on every push to the branch, uploads the whole directory, and deploys it. A manual run is available via **Actions → Deploy guide to GitHub Pages → Run workflow**.
 
-   The first run may stop at the Pages configuration step if the repository has no Pages site yet. `GITHUB_TOKEN` cannot enable Pages by itself; after enabling it in Settings, re-run the workflow. This is a one-time permission step, not a code change.
-
-The intended public URL is:
+The live site is:
 
 <https://jjo268713-cpu.github.io/tungtungcracked/>
+
+The guide is at the root; the browser port is served from <https://jjo268713-cpu.github.io/tungtungcracked/game/>.
 
 ## Updating the guide
 
