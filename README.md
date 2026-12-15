@@ -2,7 +2,7 @@
 
 A static, responsive compatibility site for the **official Granny Legacy Mobile APK** published by OmGi on GameJolt. It explains how to install and run the real Android build on a Chromebook with Android app support, or on a phone/tablet — and it explains plainly why that APK cannot run inside a Chrome browser tab.
 
-This repository is **not** a browser port, a remake, or a re-packaged copy of the game. It does not contain the APK. The download buttons link to the official GameJolt page; nothing is modified, re-signed, or redistributed.
+The repository also contains a separate, from-scratch browser port of the mobile build's core loop under `game/`. The port is an independent WebGL reimplementation written for this repository; it does **not** contain, extract, or redistribute any OmGi binary, and it does not replace the official APK. The download buttons still link to the official GameJolt page; nothing there is modified, re-signed, or redistributed.
 
 ## Why the site exists
 
@@ -17,9 +17,24 @@ On a Chromebook, the supported path is the Android compatibility container: inst
 - `js/app.js` — device detection, checklist persistence, clipboard buttons, install-prompt handling, and toast feedback.
 - `js/compat.js` — pure platform/version helpers used by both the UI and tests.
 - `CHROMEBOOK-SETUP.txt` — a plain-text companion guide with the device matrix, step-by-step instructions, troubleshooting, and a verification checklist.
+- `game/` — the browser port: first-person survival loop, procedural WebGL renderer, enemy AI, synthesised audio, and touch controls. See [Browser port](#browser-port).
 - `tests/` — Node unit tests for the compatibility logic and jsdom smoke tests for the page.
 - `scripts/check-links.mjs` — validates local links and same-page anchors.
 - `icons/`, `manifest.webmanifest`, `sw.js` — PWA metadata and progressive offline caching for the guide itself (not for the game).
+
+## Browser port
+
+`game/` is a playable browser port of the first-person core loop of the mobile build (v1.3.3): explore the house, search drawers and containers, collect five car parts and fuel, find the security code, and escape through the front door or the car. Granny, Grandpa, and Slendrina each have their own behaviour, and the run is timed across five days.
+
+It is rendered with Three.js 0.187.0 (vendored in `vendor/` so it works without a CDN) rather than Construct 2: Construct 2 is a 2D event-sheet engine and cannot produce the first-person 3D view. The port is a reimplementation of the mechanics, not a conversion of the APK.
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000/game/>. Controls: WASD to move, mouse to look, `E` interact, `F` disarm bear traps, `Space` drop, `C` crouch, `R` hide, `Esc` pause. Touch devices get a virtual joystick, a look pad, and action buttons.
+
+The port is deliberately modest: procedural canvas textures, no external art or audio files, and a capped pixel ratio so it stays usable on Chromebook-class hardware.
 
 ## Run locally
 
@@ -44,6 +59,8 @@ npm run check:links
 - `tests/compat.test.mjs` — ChromeOS/Android/iOS/desktop detection, version comparison, APK filename handling, and release metadata.
 - `tests/app.test.mjs` — jsdom smoke tests for the rendered shell, device banner, checklist persistence/progress, clipboard feedback, and install-prompt flow.
 - `tests/links.test.mjs` — local file and anchor resolution.
+- `tests/game-rules.test.mjs`, `tests/game-collision.test.mjs`, `tests/game-movement.test.mjs`, `tests/game-enemy.test.mjs`, `tests/game-game.test.mjs`, `tests/game-level.test.mjs` — headless tests for the port's rules, collision, movement, AI, game state, and level construction.
+- `tests/game-session.test.mjs` — jsdom integration test that boots the session, runs the timer, unlocks the front door, wins by car, takes damage, and drives the pause and end screens.
 
 The tests do not download or execute the game APK. They validate the guide's logic and markup.
 
@@ -79,6 +96,18 @@ The intended public URL is:
 ├── js/
 │   ├── app.js
 │   └── compat.js
+├── game/
+│   ├── index.html
+│   ├── main.js
+│   ├── session.js
+│   ├── style.css
+│   ├── core/        # collision, audio, procedural textures
+│   ├── entities/    # player controller, enemy AI
+│   ├── game/        # rules, inventory, game orchestrator
+│   ├── render/      # WebGL renderer and scene assembly
+│   ├── ui/          # HUD, keypad, touch controls
+│   └── world/       # level layout and props
+├── vendor/          # vendored Three.js 0.187.0 (module + core)
 ├── tests/
 ├── scripts/
 └── .github/workflows/pages.yml
@@ -90,6 +119,7 @@ The intended public URL is:
 - Exact ChromeOS and Android menu labels vary by version. The instructions describe the common paths and note where labels may differ.
 - The game's own performance varies by device. The performance section is a starting point, not a benchmark.
 - No APK is hosted here. Download only from the official GameJolt page: <https://gamejolt.com/games/grannylegacy/1011593>.
+- The browser port is an independent fan reimplementation of mechanics and pacing. It is not affiliated with OmGi, and it does not ship any artwork, audio, or code extracted from the commercial game.
 
 ## Credits and legal
 

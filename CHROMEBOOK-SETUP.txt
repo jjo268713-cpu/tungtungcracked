@@ -25,6 +25,11 @@ Chrome cannot execute an Android APK. A Chrome tab has no Android runtime.
 On a Chromebook, the APK runs in the Android compatibility container (ARC),
 which is a separate environment from Chrome. That is the supported path.
 
+Separately, this repository also ships `game/` — a from-scratch browser port of
+the core loop (first-person exploration, hiding, and the escape routes). It is
+a fan-made WebGL reimplementation for experimentation, not the official APK,
+and it is not required for any step below.
+
 
 1. BEFORE YOU START
 -------------------

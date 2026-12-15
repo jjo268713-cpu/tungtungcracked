@@ -19,8 +19,28 @@ Covered by `npm test`:
 - Clipboard copy feedback.
 - `beforeinstallprompt` capture and dismissal.
 - Local link and same-page anchor resolution.
+- Port rules: inventory capacity/serialization, car-kit detection, security-code comparison, hit exhaustion, difficulty tuning.
+- Port collision: circle/rectangle overlap, segment intersection, line-of-sight blocking, axis-separated sliding.
+- Port movement: forward motion, wall blocking, diagonal sliding along furniture, crouch speed.
+- Port AI: noise alerts, line-of-sight chase, stun, contact damage, patrol movement, Slendrina drift.
+- Port game state: night loss, damage loss, code unlock, car escape, inventory full/drop, hiding recovery.
+- Port level: scene construction, item placement bounds, door articulation, locked front door, car placement.
+- Port session: boot/start screen, timed run, keypad unlock, car escape, damage and loss, pause/resume/restart.
 
 The tests use jsdom for DOM behavior; they do not execute WebGL, Android, or the game APK.
+
+## Browser port checks
+
+The port ships at `game/index.html`. Automated tests cover its logic, but not WebGL rendering, so check it once in a real browser:
+
+- Load `/game/` and confirm the first-person view renders with no console errors.
+- Walk with WASD, look with the mouse, and confirm movement stops at walls and slides along furniture.
+- Press `E` on a drawer, fridge, door, and item; confirm the HUD hint and feedback.
+- Enter `482` on the front-door keypad and confirm the door opens.
+- Collect all five car parts plus gasoline, inspect the car, and confirm the escape prompt appears.
+- Trigger a grab from Granny and confirm health drops; trigger it again to confirm the loss screen.
+- Pause with `Esc`, resume, and restart from the pause menu.
+- On a touchscreen, confirm the joystick, look pad, and action buttons work.
 
 ## Manual checks before publishing
 
@@ -44,7 +64,7 @@ The APK is not bundled, so this repository cannot perform an on-device install t
 
 ## Known limitations
 
-- No official WebGL/HTML5 build of Granny Legacy Mobile exists; the site does not pretend otherwise.
+- No official WebGL/HTML5 build of Granny Legacy Mobile exists; the bundled port is a separate, from-scratch fan reimplementation, not a conversion of the APK.
 - Chromebooks without Android app support cannot run the APK natively.
 - Managed devices may block unknown-source installs or ADB.
 - Version numbers and menu labels change between game builds; the guide avoids promising exact UI labels.
