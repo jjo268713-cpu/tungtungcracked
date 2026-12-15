@@ -303,7 +303,8 @@ export class GameSession {
       ],
       actions: [
         { label: 'Resume', primary: true, onClick: () => this.resume() },
-        { label: 'Restart', onClick: () => this.restart() }
+        { label: 'Restart', onClick: () => this.restart() },
+        { label: 'Install guide', onClick: () => window.open('../', '_blank', 'noopener') }
       ]
     });
     if (document.pointerLockElement) document.exitPointerLock?.();
