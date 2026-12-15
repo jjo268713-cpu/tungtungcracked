@@ -481,6 +481,14 @@ code {
   color: var(--faint);
 }
 
+.micro-port {
+  margin-top: 12px;
+  max-width: 46ch;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--dim);
+}
+
 .build-card {
   position: relative;
   padding: clamp(24px, 3vw, 34px);
