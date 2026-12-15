@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b11">
-  <meta name="description" content="A fast, personal library for videos you are authorized to watch.">
+  <meta name="description" content="A fast video library with Vidrock's documented catalog and embed routes.">
   <title>FRAME — Your video library</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -12,7 +12,7 @@
   <header class="topbar">
     <a class="brand" href="#home" aria-label="Frame home"><span class="brand-mark">F</span>FRAME</a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a class="active" href="#home">Home</a><a href="#browse">Browse</a><a href="#my-list">My List</a>
+      <a class="active" href="#home">Home</a><a href="#vidrock">Vidrock</a><a href="#browse">My Library</a>
     </nav>
     <div class="top-actions"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search titles…" aria-label="Search titles"></label><button class="add-button" id="open-add"><span>＋</span> Add video</button></div>
   </header>
@@ -21,6 +21,19 @@
       <div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL SCREEN</p><h1 id="hero-title">Stories worth<br><em>staying in for.</em></h1><p class="hero-description">One calm place for the videos you love. Add a direct video link you’re authorized to use and press play.</p><div class="hero-buttons"><button class="primary-button" id="hero-add">＋ Add your first video</button><a class="quiet-button" href="#browse">Explore library <span>↘</span></a></div></div>
       <div class="hero-art" aria-hidden="true"><div class="art-glow"></div><div class="art-frame"><div class="art-sun"></div><div class="art-mountain m1"></div><div class="art-mountain m2"></div><div class="art-silhouette"></div><div class="art-caption">A LITTLE ESCAPE<br><small>CURATED BY YOU</small></div><div class="play-orb">▶</div></div><span class="art-index">FEATURED / 001</span></div>
       <div class="hero-foot"><span>BUILT AROUND YOUR LIBRARY</span><span>NO TRACKING · YOUR DATA STAYS HERE</span></div>
+    </section>
+    <section class="vidrock-section" id="vidrock" aria-labelledby="vidrock-title">
+      <div class="vidrock-heading"><div><p class="eyebrow">DOCUMENTED VIDROCK INTEGRATION</p><h2 id="vidrock-title">Play from Vidrock</h2><p>Enter a TMDB or IMDb ID. The player opens Vidrock’s published embed route.</p></div><span class="api-badge"><span class="live-dot"></span> PUBLIC ENDPOINTS</span></div>
+      <div class="vidrock-layout">
+        <form id="vidrock-form" class="vidrock-form">
+          <label>Content type<select id="vidrock-type"><option value="movie">Movie</option><option value="tv">TV episode</option></select></label>
+          <label>TMDB or IMDb ID<input id="vidrock-id" required maxlength="40" placeholder="e.g. tt4154796 or 299534" autocomplete="off"></label>
+          <div class="vidrock-episode-fields" id="episode-fields" hidden><label>Season<input id="vidrock-season" type="number" min="1" max="999" value="1"></label><label>Episode<input id="vidrock-episode" type="number" min="1" max="9999" value="1"></label></div>
+          <button class="primary-button" type="submit">Open Vidrock player <span>↗</span></button>
+          <p class="api-message" id="embed-message" role="status">Uses the published /movie/{id} and /tv/{id}/{season}/{episode} URL formats.</p>
+        </form>
+        <div class="api-lists"><h3>Published catalogs</h3><p>Fetch the documented public JSON lists. The response preview is shown as received; its schema is not assumed.</p><div class="api-list-buttons"><button class="filter" type="button" data-api-list="movie">Fetch movie list</button><button class="filter" type="button" data-api-list="tv">Fetch TV list</button></div><p class="api-message" id="list-message" role="status">No catalog request made yet.</p><details class="api-response"><summary>Response preview</summary><pre id="api-preview">No response yet.</pre></details></div>
+      </div>
     </section>
     <section class="section" id="browse">
       <div class="section-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2 id="section-title">Your collection <span id="item-count">0</span></h2></div><div class="filters" role="group" aria-label="Filter videos"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="movie">Movies</button><button class="filter" data-filter="series">Series</button><button class="filter" data-filter="favorite">Saved</button></div></div>
@@ -31,6 +44,7 @@
   </main>
   <dialog id="add-dialog" class="dialog"><form id="add-form"><div class="dialog-head"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Add to your library</h2></div><button type="button" class="close-button" data-close aria-label="Close">×</button></div><label>Title<input name="title" required maxlength="90" placeholder="e.g. The Great Adventure"></label><div class="form-row"><label>Type<select name="type"><option value="movie">Movie</option><option value="series">Series</option></select></label><label>Year<input name="year" type="number" min="1888" max="2100" placeholder="2025"></label></div><label>Direct video URL<input name="url" type="url" required placeholder="https://example.com/video.mp4"><small>Use a direct MP4 or WebM URL you are authorized to access. Embedded pages and restricted streams are not supported. Actual playback depends on the browser and video host.</small></label><label>Short note <span class="optional">OPTIONAL</span><input name="note" maxlength="100" placeholder="A note for future you"></label><p class="form-error" id="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="quiet-button" data-close>Cancel</button><button class="primary-button" type="submit">Save to library <span>↗</span></button></div></form></dialog>
   <dialog id="player-dialog" class="player-dialog"><div class="player-head"><div><p class="eyebrow">NOW PLAYING</p><h2 id="player-title"></h2></div><button type="button" class="close-button" id="close-player" aria-label="Close player">×</button></div><video id="video-player" controls playsinline preload="metadata"></video><p class="player-note">Playback depends on the video host allowing browser playback (CORS and media access).</p></dialog>
+  <dialog id="vidrock-dialog" class="vidrock-player-dialog"><div class="player-head"><div><p class="eyebrow">VIDROCK EMBED</p><h2 id="vidrock-player-title">Vidrock player</h2></div><button type="button" class="close-button" id="close-vidrock-player" aria-label="Close player">×</button></div><iframe id="vidrock-player" title="Vidrock video player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="player-note">If the frame reports unavailable content, the upstream Vidrock embed is unavailable; this site cannot create or repair its streams.</p></dialog>
   <script src="app.js" defer></script>
 </body>
 </html>

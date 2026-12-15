@@ -1,6 +1,6 @@
 # FRAME — personal video library
 
-A lightweight, static video-library website. Add direct HTTP(S) video URLs you are authorized to access; organize them as movies or series, search, save favorites, and play compatible formats in the browser. Items are stored in the current browser's local storage. No catalog scraping, external API calls, or server are required.
+A lightweight, static video-library website. It includes a direct integration for Vidrock's publicly documented movie/TV catalog routes and embed URL patterns, plus a personal collection for direct HTTP(S) video URLs. Personal items are stored in the current browser's local storage. Vidrock is an independent upstream service; availability, CORS, embedding permission, and playable content are controlled by Vidrock.
 
 ## Run locally
 
@@ -22,11 +22,12 @@ The included workflow publishes the repository root on pushes to `main` and via 
 - MP4 and WebM are the intended formats. Codec support varies by browser and device.
 - HLS playback is not bundled. It works only where the browser natively supports the stream format.
 - A host can prevent browser playback through access controls or cross-origin restrictions. The site cannot override those restrictions.
+- The documented Vidrock list endpoints returned 404, and a documented example embed reported unavailable content when checked on 2026-12-15. The site shows these upstream failures instead of fabricating data.
 - Library data is local to the browser and is not synchronized or backed up.
 
 ## Project files
 
 - `index.html` — semantic page structure and dialogs.
 - `styles.css` — responsive layout and visual styles.
-- `app.js` — local library, filtering, favorites, validation, and video playback.
+- `app.js` — local library, filtering, favorites, documented Vidrock catalog GETs and embed URL construction, plus direct-video playback.
 - `.github/workflows/pages.yml` — static GitHub Pages deployment workflow.
