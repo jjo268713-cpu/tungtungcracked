@@ -54,6 +54,8 @@ The tests do not download or execute the game APK. They validate the guide's log
 3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 4. Push again (or run the workflow manually). The included workflow at `.github/workflows/pages.yml` uploads the site and deploys it.
 
+   The first run may stop at the Pages configuration step if the repository has no Pages site yet. `GITHUB_TOKEN` cannot enable Pages by itself; after enabling it in Settings, re-run the workflow. This is a one-time permission step, not a code change.
+
 The intended public URL is:
 
 <https://jjo268713-cpu.github.io/tungtungcracked/>
