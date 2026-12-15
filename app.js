@@ -126,5 +126,131 @@ form.addEventListener('submit', event => {
   document.querySelectorAll('.filter').forEach(filter => filter.classList.toggle('active', filter.dataset.filter === 'all'));
   render();
 });
+const vidrockForm = document.querySelector('#vidrock-form');
+const vidrockType = document.querySelector('#vidrock-type');
+const episodeFields = document.querySelector('#episode-fields');
+const embedMessage = document.querySelector('#embed-message');
+const listMessage = document.querySelector('#list-message');
+const apiPreview = document.querySelector('#api-preview');
+const vidrockDialog = document.querySelector('#vidrock-dialog');
+const vidrockFrame = document.querySelector('#vidrock-player');
+let catalogController = null;
+
+function setMessage(element, message, kind = '') {
+  element.textContent = message;
+  element.classList.remove('error', 'success');
+  if (kind) element.classList.add(kind);
+}
+function validVidrockId(value) {
+  return /^[a-zA-Z0-9_-]{1,40}$/.test(value);
+}
+vidrockType.addEventListener('change', () => {
+  episodeFields.hidden = vidrockType.value !== 'tv';
+});
+vidrockForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const type = vidrockType.value;
+  const id = document.querySelector('#vidrock-id').value.trim();
+  if (!validVidrockId(id)) {
+    setMessage(embedMessage, 'Enter a TMDB numeric ID or IMDb-style ID using letters, numbers, underscores, or hyphens.', 'error');
+    return;
+  }
+  let path = `/movie/${encodeURIComponent(id)}`;
+  let label = `Movie ${id}`;
+  if (type === 'tv') {
+    const season = Number(document.querySelector('#vidrock-season').value);
+    const episode = Number(document.querySelector('#vidrock-episode').value);
+    if (!Number.isInteger(season) || season < 1 || season > 999 || !Number.isInteger(episode) || episode < 1 || episode > 9999) {
+      setMessage(embedMessage, 'Season and episode must be positive whole numbers within the allowed range.', 'error');
+      return;
+    }
+    path = `/tv/${encodeURIComponent(id)}/${season}/${episode}`;
+    label = `TV ${id} · S${season} E${episode}`;
+  }
+  vidrockFrame.src = `https://vidrock.net${path}`;
+  document.querySelector('#vidrock-player-title').textContent = label;
+  setMessage(embedMessage, 'Opened the documented Vidrock embed URL. Whether the title plays is controlled by Vidrock.', 'success');
+  vidrockDialog.showModal();
+});
+async function readLimited(response, limit = 1_000_000) {
+  const declaredLength = Number(response.headers.get('content-length'));
+  if (Number.isFinite(declaredLength) && declaredLength > limit) throw new Error('Catalog response exceeds the 1 MB preview limit.');
+  if (!response.body || !response.body.getReader) {
+    const text = await response.text();
+    if (text.length > limit) throw new Error('Catalog response exceeds the 1 MB preview limit.');
+    return text;
+  }
+  const reader = response.body.getReader();
+  const chunks = [];
+  let size = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > limit) {
+        await reader.cancel();
+        throw new Error('Catalog response exceeds the 1 MB preview limit.');
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const merged = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) { merged.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(merged);
+}
+async function fetchVidrockList(type) {
+  if (catalogController) catalogController.abort();
+  catalogController = new AbortController();
+  const controller = catalogController;
+  const timer = setTimeout(() => controller.abort(), 12000);
+  document.querySelectorAll('[data-api-list]').forEach(item => { item.disabled = true; });
+  setMessage(listMessage, `Requesting https://vidrock.net/list/${type}.json …`);
+  apiPreview.textContent = 'Waiting for response…';
+  try {
+    const response = await fetch(`https://vidrock.net/list/${type}.json`, {
+      method: 'GET',
+      mode: 'cors',
+      credentials: 'omit',
+      headers: { Accept: 'application/json' },
+      signal: controller.signal
+    });
+    const body = await readLimited(response);
+    apiPreview.textContent = body.slice(0, 12000) + (body.length > 12000 ? '\n… preview truncated' : '');
+    if (!response.ok) {
+      setMessage(listMessage, `Vidrock returned HTTP ${response.status} ${response.statusText || ''}. The catalog is unavailable.`, 'error');
+      return;
+    }
+    try {
+      JSON.parse(body);
+      setMessage(listMessage, `Vidrock returned HTTP ${response.status} and valid JSON. Enter an ID above to open its documented embed.`, 'success');
+    } catch {
+      setMessage(listMessage, 'Vidrock responded, but the body was not valid JSON.', 'error');
+    }
+  } catch (error) {
+    apiPreview.textContent = error?.message || String(error);
+    if (error?.name === 'AbortError') {
+      setMessage(listMessage, 'The Vidrock request timed out after 12 seconds or was cancelled.', 'error');
+    } else {
+      setMessage(listMessage, `Could not read Vidrock’s catalog: ${error?.message || 'network or browser cross-origin restriction'}.`, 'error');
+    }
+  } finally {
+    clearTimeout(timer);
+    if (catalogController === controller) {
+      catalogController = null;
+      document.querySelectorAll('[data-api-list]').forEach(item => { item.disabled = false; });
+    }
+  }
+}
+document.querySelectorAll('[data-api-list]').forEach(button => {
+  button.addEventListener('click', () => fetchVidrockList(button.dataset.apiList, button));
+});
+document.querySelector('#close-vidrock-player').addEventListener('click', () => vidrockDialog.close());
+vidrockDialog.addEventListener('close', () => { vidrockFrame.removeAttribute('src'); });
+vidrockDialog.addEventListener('click', event => { if (event.target === vidrockDialog) vidrockDialog.close(); });
+
 document.querySelector('#year').textContent = new Date().getFullYear();
 render();
