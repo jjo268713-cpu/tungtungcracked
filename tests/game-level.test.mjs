@@ -20,6 +20,9 @@ test('the level builds a navigable house with doors, props and loot', () => {
   assert.equal(level.doors.length, 5);
   assert.equal(level.frontDoor.locked, true);
   assert.equal(level.items.length, 8);
+  for (const item of level.items) {
+    assert.equal(item.parent, level.group, `item ${item.userData.itemId} is not attached to the scene`);
+  }
   assert.equal(level.frontDoor.group.userData.door, level.frontDoor);
   assert.ok(level.car);
 });

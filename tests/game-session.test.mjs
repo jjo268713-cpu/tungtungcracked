@@ -77,6 +77,23 @@ test('a complete car kit opens the escape prompt and wins the run', () => {
   session.destroy();
 });
 
+test('aiming at a floor item and pressing E picks it up', () => {
+  const session = makeSession();
+  session.showStart();
+  session.begin();
+  const player = session.game.player;
+  const item = session.level.items.find((object) => object.userData.itemId === 'key');
+  assert.ok(item);
+  player.position.set(item.position.x, 0, item.position.z + 1.6);
+  player.setCameraHeight();
+  player.camera.lookAt(item.position.clone().add(new THREE.Vector3(0, 0.2, 0)));
+  player.camera.updateMatrixWorld(true);
+  session.game.interact();
+  assert.equal(session.game.inventory.has('key'), true);
+  assert.equal(item.visible, false);
+  session.destroy();
+});
+
 test('aiming at a drawer and pressing E opens it', () => {
   const session = makeSession();
   session.showStart();

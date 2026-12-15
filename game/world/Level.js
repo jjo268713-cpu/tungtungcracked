@@ -195,6 +195,7 @@ function addItemMesh(parent, itemId, materialSet) {
 function addItemAt(group, interactables, items, itemId, x, y, z, materials) {
   const mesh = addItemMesh(group, itemId, materials);
   mesh.position.set(x, y, z);
+  group.add(mesh);
   mesh.userData.itemId = itemId;
   mesh.userData.interactable = true;
   interactables.push(mesh);
