@@ -52,7 +52,11 @@ export class GameSession {
     this.player.onDrop = () => this.game?.dropHeld();
     this.player.onToggle = () => this.game?.isPlaying ? this.pause() : this.resume();
     this.player.onToggleHide = () => this.game?.toggleHide();
-    this.player.onToggleLight = () => this.game?.toggleLight();
+    this.player.onToggleLight = () => {
+      if (!this.game) return;
+      this.game.toggleLight();
+      this.player.setLight(this.game.flashlight);
+    };
     this.running = false;
     this.paused = false;
     this.lastFrame = 0;

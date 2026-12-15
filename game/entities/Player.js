@@ -16,6 +16,10 @@ const PITCH_LIMIT = Math.PI * 0.49;
 export class Player {
   constructor(camera, options = {}) {
     this.camera = camera;
+    this.flashlightLight = new THREE.PointLight(0xffe0a8, 14, 4.5, 2);
+    this.flashlightLight.position.set(0, 0.12, -0.28);
+    this.flashlightLight.visible = false;
+    this.camera.add(this.flashlightLight);
     this.yaw = 0;
     this.pitch = 0;
     this.position = new THREE.Vector3(options.startX ?? 2, options.startY ?? 0, options.startZ ?? 11.5);
@@ -45,6 +49,10 @@ export class Player {
 
   get eyePosition() {
     return new THREE.Vector3(this.position.x, this.position.y + this.eyeHeight, this.position.z);
+  }
+
+  setLight(on) {
+    this.flashlightLight.visible = Boolean(on);
   }
 
   setTouch(touch) {

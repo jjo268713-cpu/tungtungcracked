@@ -57,6 +57,7 @@ export class Game {
     this.maxHealth = this.difficulty.maxHits;
     this.sanity = 1;
     this.codeBuffer = '';
+    this.slendrinaWarning = 0;
     this.escapeRoute = null;
     this.carInspected = false;
     this.flashlight = false;
@@ -128,6 +129,7 @@ export class Game {
     this.inventory = new Inventory();
     this.held = null;
     this.codeBuffer = '';
+    this.slendrinaWarning = 0;
     this.escapeRoute = null;
     this.carInspected = false;
     this.flashlight = false;
@@ -189,6 +191,11 @@ export class Game {
     if (this.slendrina) {
       this.slendrina.update(dt, this.timeLeft, this.player);
       this.sanity = clamp(this.sanity - dt * 0.06 * this.slendrina.charge, 0, 1);
+      this.slendrinaWarning = Math.max(0, this.slendrinaWarning - dt);
+      if (this.slendrina.visible && this.slendrina.charge > 0.7 && this.slendrinaWarning <= 0) {
+        this.slendrinaWarning = 7;
+        this.onToast('Something moved in the dark.');
+      }
       if (this.sanity <= 0.15) {
         this.lose('slendrina');
       }
