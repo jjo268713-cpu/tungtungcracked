@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a09">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Install the official Granny Legacy Mobile APK on a Chromebook or Android device. A step-by-step compatibility guide for the real GameJolt build — not a browser remake.">
+  <meta name="referrer" content="no-referrer">
+  <title>Granny Legacy Mobile — Chromebook &amp; Android Install Guide</title>
+  <link rel="canonical" href="https://jjo268713-cpu.github.io/tungtungcracked/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Granny Legacy Mobile install guide — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <path d="M4 15 16 5l12 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M7 15v12h18V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="16" cy="21" r="2.4" fill="#c64b36"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Granny Legacy</strong>
+          <span>Mobile install guide</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#reality">The reality</a>
+        <a href="#install">Install</a>
+        <a href="#chromebook">Chromebook</a>
+        <a href="#performance">Performance</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="btn btn-primary header-cta" href="https://gamejolt.com/games/grannylegacy/1011593" target="_blank" rel="noopener noreferrer">
+        Get the APK
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" aria-label="Granny Legacy Mobile install guide">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-fog hero-fog-a" aria-hidden="true"></div>
+      <div class="hero-fog hero-fog-b" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Official Android release · v1.3.3</p>
+          <h1 id="hero-title">The real <em>Granny Legacy</em>.<br>On your Chromebook.</h1>
+          <p class="lede">
+            Granny Legacy Mobile is OmGi's official Android port of the survival-horror remake.
+            This guide gets that exact APK — the one published on GameJolt — running on a Chromebook
+            with Android app support, or on your phone or tablet.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://gamejolt.com/games/grannylegacy/1011593" target="_blank" rel="noopener noreferrer">
+              Download from GameJolt
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#install">See the install steps</a>
+          </div>
+          <p class="micro">Free · roughly 200 MB · Android app · no Steam needed for the mobile build</p>
+        </div>
+
+        <aside class="build-card" aria-label="Build details">
+          <div class="build-stamp" aria-hidden="true">v1.3.3</div>
+          <p class="build-kicker">Current mobile build</p>
+          <dl class="build-list">
+            <div><dt>Platform</dt><dd>Android · ChromeOS Android runtime</dd></div>
+            <div><dt>Source</dt><dd>GameJolt — OmGi's official page</dd></div>
+            <div><dt>Browser</dt><dd>Not an APK-compatible runtime</dd></div>
+            <div><dt>Requires</dt><dd>Android app support on the device</dd></div>
+          </dl>
+          <p class="build-foot">
+            Chrome can't execute <code>.apk</code> files. This site helps you install the genuine
+            build where Android apps can run — it doesn't re-pack or re-create the game.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="reality" id="reality" aria-labelledby="reality-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-number">01 / The honest part</p>
+          <h2 id="reality-title">An APK is not a web page.</h2>
+          <p class="section-lede">
+            A browser tab and an Android app are different runtimes. That single technical fact
+            determines what “port to Chrome” can and cannot mean here.
+          </p>
+        </div>
+
+        <div class="reality-grid">
+          <article class="info-card">
+            <span class="card-index">01</span>
+            <h3>What an APK actually is</h3>
+            <p>
+              An <code>.apk</code> is an Android application package. Inside it are native libraries,
+              compiled code, level data, textures, audio, and Android metadata. It is an executable
+              for Android — not HTML, JavaScript, or a WebAssembly module.
+            </p>
+            <p class="card-aside">Double-clicking one in Chrome downloads the file. It does not launch the game.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-index">02</span>
+            <h3>Chrome has no Android runtime</h3>
+            <p>
+              Chrome runs web content: HTML, CSS, JavaScript, WebGL, and WebAssembly. It has no
+              built-in bridge that executes Android packages. On ChromeOS, Android apps run in a
+              separate compatibility container (the ARC runtime), not inside a Chrome tab.
+            </p>
+            <p class="card-aside">That is why the supported Chromebook path is “install the APK”, not “open the APK in Chrome”.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-index">03</span>
+            <h3>A browser port is a separate build</h3>
+            <p>
+              A true browser version would have to be exported by the game's developer as WebGL or
+              HTML5. OmGi distributes Granny Legacy as a Steam-required PC release and a standalone
+              Android APK; there is no official WebGL build of Granny Legacy Mobile. A website cannot
+              add that runtime to an existing APK.
+            </p>
+            <p class="card-aside">
+              Rebuilding the game from scratch would be a different project — and not the real APK.
+              That's not what this guide does.
+            </p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <div class="callout-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 2.8 20h18.4L12 3Zm0 5v7m0 3v1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>So what works on a Chromebook?</h3>
+            <p>
+              If your Chromebook has Android app support, install the official APK once through the
+              Files app and play it in the Android app container. If it doesn't, the APK cannot run
+              natively — you'd need a separate Android device or a Linux-based Android emulator.
+              A Chrome tab by itself is not a supported path for this game.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-number">02 / Install</p>
+          <h2 id="install-title">Put the official build on your device.</h2>
+          <p class="section-lede">
+            These steps use the same APK published on GameJolt. Nothing is re-packed, patched,
+            or re-signed. Check off each step as you go — the checklist is saved in this browser.
+            A printable <a href="./CHROMEBOOK-SETUP.txt">plain-text setup guide</a> is also included.
+          </p>
+        </div>
+
+        <div class="device-banner" id="device-banner" role="status" aria-live="polite">
+          <span class="device-badge" id="device-badge">Checking device…</span>
+          <div>
+            <strong id="device-title">Looking for a supported Android runtime</strong>
+            <p id="device-detail">This guide works best on a Chromebook with Android app support or an Android phone/tablet.</p>
+          </div>
+        </div>
+
+        <div class="install-layout">
+          <div class="steps" id="steps">
+            <article class="step" id="step-1" data-step="1">
+              <div class="step-rail" aria-hidden="true"><span class="step-dot">1</span></div>
+              <div class="step-body">
+                <div class="step-head">
+                  <h3>Download the official APK</h3>
+                  <label class="check">
+                    <input type="checkbox" data-step="1" aria-label="Mark step 1 complete: download the official APK">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-label">Done</span>
+                  </label>
+                </div>
+                <p>
+                  Open the official GameJolt page and choose the current <strong>Android / Mobile</strong>
+                  build. The page also hosts the PC release; the PC files are Windows executables or
+                  archives and require the original Granny on Steam. You want the file ending in
+                  <code>.apk</code>.
+                </p>
+                <div class="inline-note">
+                  <span class="note-label">Tip</span>
+                  <p>If GameJolt asks you to sign in, a free account is enough. Download over Wi-Fi and keep the charger connected.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="step" id="step-2" data-step="2">
+              <div class="step-rail" aria-hidden="true"><span class="step-dot">2</span></div>
+              <div class="step-body">
+                <div class="step-head">
+                  <h3>Allow installation from your browser or Files app</h3>
+                  <label class="check">
+                    <input type="checkbox" data-step="2" aria-label="Mark step 2 complete: allow installation from your browser or Files app">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-label">Done</span>
+                  </label>
+                </div>
+                <p id="platform-install-note">
+                  Android normally blocks installs from outside the Play Store until you grant
+                  permission to the app you're downloading with.
+                </p>
+                <div class="path-grid">
+                  <div class="path">
+                    <h4>ChromeOS</h4>
+                    <p>Settings → Apps → Google Play Store → Manage Android preferences → Apps → Special app access → Install unknown apps → choose Files or Chrome → Allow.</p>
+                  </div>
+                  <div class="path">
+                    <h4>Android phone / tablet</h4>
+                    <p>Settings → Apps → Special app access → Install unknown apps → choose Chrome or Files → Allow.</p>
+                  </div>
+                </div>
+                <p class="fine-print">Menu labels vary slightly by ChromeOS and Android version. The setting may be called “Unknown sources” on older builds.</p>
+              </div>
+            </article>
+
+            <article class="step" id="step-3" data-step="3">
+              <div class="step-rail" aria-hidden="true"><span class="step-dot">3</span></div>
+              <div class="step-body">
+                <div class="step-head">
+                  <h3>Open the APK and install</h3>
+                  <label class="check">
+                    <input type="checkbox" data-step="3" aria-label="Mark step 3 complete: open the APK and install it">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-label">Done</span>
+                  </label>
+                </div>
+                <p>
+                  Open the Files app, go to <strong>Downloads</strong>, and tap the
+                  <code>granny-legacy-*.apk</code> file. The Android package installer opens.
+                  Review the app name and permissions, then tap <strong>Install</strong>.
+                </p>
+                <p class="fine-print">
+                  If the installer doesn't open, use the file's “Open with” menu and choose
+                  <strong>Package Installer</strong> (or “Install unknown apps”). On some Chromebooks
+                  the file may appear under <em>My files</em> rather than <em>Downloads</em>.
+                </p>
+              </div>
+            </article>
+
+            <article class="step" id="step-4" data-step="4">
+              <div class="step-rail" aria-hidden="true"><span class="step-dot">4</span></div>
+              <div class="step-body">
+                <div class="step-head">
+                  <h3>Launch it for the first time</h3>
+                  <label class="check">
+                    <input type="checkbox" data-step="4" aria-label="Mark step 4 complete: launch the game for the first time">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-label">Done</span>
+                  </label>
+                </div>
+                <p>
+                  Open <strong>Granny Legacy</strong> from the ChromeOS launcher or the Android app
+                  drawer. On the first launch, give it a minute: the game may prepare shaders and
+                  local data on first run. A black screen for 30–60 seconds is normal on some devices;
+                  a black screen that never resolves is not.
+                </p>
+                <p class="fine-print">
+                  If Android asks for storage or photos access, allow it — the game uses local
+                  storage for saves and may use the camera roll for screenshots.
+                </p>
+              </div>
+            </article>
+
+            <article class="step" id="step-5" data-step="5">
+              <div class="step-rail" aria-hidden="true"><span class="step-dot">5</span></div>
+              <div class="step-body">
+                <div class="step-head">
+                  <h3>Tune it for a Chromebook</h3>
+                  <label class="check">
+                    <input type="checkbox" data-step="5" aria-label="Mark step 5 complete: tune the game for a Chromebook">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-label">Done</span>
+                  </label>
+                </div>
+                <p>
+                  Inside the game's settings, start with the <strong>lowest graphics preset</strong>
+                  and raise it only if the frame rate feels smooth. Turn off motion blur, depth-of-field,
+                  and heavy shadow effects first; they cost the most on integrated graphics.
+                </p>
+                <p class="fine-print">Exact menu names change between builds. Look for Graphics Quality, Resolution, Shadows, Motion Blur, and VSync.</p>
+              </div>
+            </article>
+
+            <article class="step" id="step-6" data-step="6">
+              <div class="step-rail" aria-hidden="true"><span class="step-dot">6</span></div>
+              <div class="step-body">
+                <div class="step-head">
+                  <h3>Optionally link your GameJolt account</h3>
+                  <label class="check">
+                    <input type="checkbox" data-step="6" aria-label="Mark step 6 complete: optionally link your GameJolt account">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-label">Done</span>
+                  </label>
+                </div>
+                <p>
+                  The game can sign you in with GameJolt to sync achievements and cosmetic unlocks.
+                  Playing does not require it. If you do sign in, use the same account you'd use on
+                  the GameJolt website; achievements are tied to that account, not to the APK file.
+                </p>
+              </div>
+            </article>
+
+            <article class="step" id="step-7" data-step="7">
+              <div class="step-rail" aria-hidden="true"><span class="step-dot">7</span></div>
+              <div class="step-body">
+                <div class="step-head">
+                  <h3>Verify it works</h3>
+                  <label class="check">
+                    <input type="checkbox" data-step="7" aria-label="Mark step 7 complete: verify that the game works">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-label">Done</span>
+                  </label>
+                </div>
+                <p>
+                  Move, look around, pick something up, open a door, and save/quit once. If the
+                  frame rate is uncomfortable, step back one graphics tier. If the app closes on
+                  launch, check the troubleshooting section below before assuming the APK is broken.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <aside class="install-aside" aria-label="Installation helpers">
+            <div class="panel progress-panel">
+              <div class="panel-head">
+                <h3>Your checklist</h3>
+                <button class="text-button" id="reset-checklist" type="button">Reset</button>
+              </div>
+              <progress class="progress-track" id="progress-track" max="7" value="0" aria-labelledby="progress-label">
+                <span id="progress-bar" aria-hidden="true"></span>
+              </progress>
+              <p class="progress-label" id="progress-label"><span id="progress-count">0</span> of 7 steps complete</p>
+              <p class="progress-hint" id="progress-hint">Your progress stays on this device.</p>
+            </div>
+
+            <div class="panel download-panel">
+              <p class="panel-kicker">Official source</p>
+              <h3>Granny Legacy on GameJolt</h3>
+              <p>
+                The download page hosts both the PC and Android releases. Select the Android/Mobile
+                file — not the Windows <code>.exe</code> or archive.
+              </p>
+              <a class="btn btn-primary btn-block" href="https://gamejolt.com/games/grannylegacy/1011593" target="_blank" rel="noopener noreferrer">
+                Open the GameJolt page
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <p class="fine-print">This site does not host or mirror the APK. Always download from the official page.</p>
+            </div>
+
+            <div class="panel adb-panel">
+              <p class="panel-kicker">Advanced</p>
+              <h3>ADB alternative</h3>
+              <p>
+                If the Files app route is blocked, you can install over Android Debug Bridge from
+                ChromeOS Linux. This requires enabling Linux and ADB debugging; it is optional.
+              </p>
+              <a class="text-button" href="#adb" id="jump-to-adb">Jump to ADB steps</a>
+            </div>
+          </aside>
+        </div>
+
+        <section class="adb-section" id="adb" aria-labelledby="adb-title">
+          <div class="adb-card">
+            <div class="adb-intro">
+              <p class="section-number">Advanced option</p>
+              <h3 id="adb-title">Install with ADB</h3>
+              <p>
+                Use the Android Debug Bridge from ChromeOS Linux when the Files app route is
+                unavailable. This is the same APK — ADB simply pushes it into the Android runtime
+                that already exists on your Chromebook.
+              </p>
+              <p class="fine-print">
+                You need a Chromebook with Linux and the Android runtime. School-managed devices
+                may disable ADB entirely.
+              </p>
+            </div>
+
+            <div>
+              <ol class="adb-steps">
+                <li>Enable the Linux development environment: <strong>Settings → Advanced → Developers → Linux development environment</strong>.</li>
+                <li>Enable Android debugging: <strong>Settings → Developers → Develop Android apps</strong>, turn on <strong>ADB debugging</strong>, and restart when prompted.</li>
+                <li>Open the Terminal app and install the platform tools.</li>
+                <li>Connect to the ChromeOS Android container and approve the debugging prompt.</li>
+                <li>Move the APK into the Linux files area, then install it. Replace the path below with your actual filename.</li>
+              </ol>
+
+              <div class="command-grid">
+                <div class="command">
+                  <code>sudo apt update &amp;&amp; sudo apt install -y adb</code>
+                  <button class="text-button" type="button" data-copy="sudo apt update &amp;&amp; sudo apt install -y adb">Copy</button>
+                </div>
+                <div class="command">
+                  <code>adb connect arc</code>
+                  <button class="text-button" type="button" data-copy="adb connect arc">Copy</button>
+                </div>
+                <div class="command">
+                  <code>adb devices</code>
+                  <button class="text-button" type="button" data-copy="adb devices">Copy</button>
+                </div>
+                <div class="command">
+                  <code>adb install -r ~/LinuxFiles/Downloads/granny-legacy.apk</code>
+                  <button class="text-button" type="button" data-copy="adb install -r ~/LinuxFiles/Downloads/granny-legacy.apk">Copy</button>
+                </div>
+                <div class="command">
+                  <code>find ~/LinuxFiles -iname '*granny*legacy*.apk'</code>
+                  <button class="text-button" type="button" data-copy="find ~/LinuxFiles -iname '*granny*legacy*.apk'">Copy</button>
+                </div>
+              </div>
+
+              <div class="adb-warning">
+                <span aria-hidden="true">!</span>
+                <p>
+                  <strong>Do not use Developer Mode for this.</strong> Developer Mode wipes local
+                  data and is not required for the Files or ADB routes. If <code>adb devices</code>
+                  shows no device, confirm that ADB debugging is enabled and that you are connected
+                  to the ChromeOS Android container, not an external phone.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="platforms" id="chromebook" aria-labelledby="chromebook-title">
+      <div class="wrap">
+        <div class="section-heading split">
+          <div>
+            <p class="section-number">03 / Chromebook</p>
+            <h2 id="chromebook-title">What your Chromebook needs.</h2>
+          </div>
+          <p class="section-lede">
+            Chromebooks differ a lot. The first question is whether yours has the Android runtime;
+            the second is whether it has enough free storage and graphics headroom.
+          </p>
+        </div>
+
+        <div class="platform-grid">
+          <article class="platform-card">
+            <h3>1. Check for Android app support</h3>
+            <p>
+              Open <strong>Settings → Apps</strong>. If you see <strong>Google Play Store</strong>
+              (or an “Android apps” entry), your Chromebook can run Android apps. That is the
+              prerequisite for installing this APK.
+            </p>
+            <p>
+              If the Play Store entry is missing, your device may not support Android apps, may
+              be managed by a school or workplace, or may need a ChromeOS update. Check
+              <strong>Settings → About ChromeOS → Check for updates</strong> first.
+            </p>
+            <div class="callout compact">
+              <p>
+                A managed Chromebook can hide or disable Android app installation entirely.
+                If your school or employer controls the device, ask the administrator before
+                sideloading anything.
+              </p>
+            </div>
+          </article>
+
+          <article class="platform-card">
+            <h3>2. Use the Files app (recommended)</h3>
+            <p>
+              Download the APK from the official GameJolt page, open <strong>Files</strong>,
+              and tap the <code>.apk</code> in Downloads. ChromeOS hands the file to the Android
+              installer; approve the install and open the game from the launcher.
+            </p>
+            <p class="fine-print">
+              This is the least invasive route. It does not require Developer Mode, and it does
+              not wipe your Chromebook.
+            </p>
+          </article>
+
+          <article class="platform-card">
+            <h3>3. Fall back to ADB if needed</h3>
+            <p>
+              Some school-managed or locked-down devices block the Files installer. The ADB route
+              uses the Linux development environment and the Android runtime directly. It is more
+              technical, but it does not require wiping the device.
+            </p>
+            <p class="fine-print">
+              Skip this unless the first method fails. ADB access can also be disabled by an
+              administrator.
+            </p>
+          </article>
+
+          <article class="platform-card">
+            <h3>4. What not to do</h3>
+            <p>
+              Don't put the APK in a Chrome extension, a web page, or a “Play” button that
+              pretends to run it. Don't enable <strong>Developer Mode</strong> just to sideload —
+              it erases local data and is unnecessary for the Files or ADB routes.
+            </p>
+            <p class="fine-print">
+              Don't install modded “unlimited coins” builds. They're not the official game, they
+              can be unsafe, and they can break achievements.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="platforms mobile-section" id="mobile" aria-labelledby="mobile-title">
+      <div class="wrap">
+        <div class="section-heading split">
+          <div>
+            <p class="section-number">04 / Android</p>
+            <h2 id="mobile-title">Phone and tablet.</h2>
+          </div>
+          <p class="section-lede">
+            The same APK runs on Android phones and tablets. The install flow is nearly identical;
+            the difference is the “install unknown apps” permission and the touch controls.
+          </p>
+        </div>
+
+        <div class="mobile-grid">
+          <div class="mobile-copy">
+            <h3>Install on a phone or tablet</h3>
+            <ol class="plain-list">
+              <li>Download the official APK from the GameJolt page in Chrome or another browser.</li>
+              <li>Open <strong>Settings → Apps → Special app access → Install unknown apps</strong> and allow Chrome (or Files).</li>
+              <li>Open the downloaded APK from <strong>Downloads</strong> or the Files app.</li>
+              <li>Tap <strong>Install</strong>, then <strong>Open</strong>.</li>
+            </ol>
+            <p class="fine-print">
+              If the APK was downloaded by a file manager, allow that manager to install unknown
+              apps instead. If Chrome refuses to open the file, try the Files/Downloads app.
+            </p>
+            <h3>Controls and comfort</h3>
+            <p>
+              The mobile build uses on-screen touch controls. Play in landscape if that feels
+              natural; keep the device stable and avoid blocking the speakers while
+              Granny is hunting. On a tablet, the extra screen real estate can help, but the
+              same performance rules apply.
+            </p>
+          </div>
+          <aside class="not-supported-card" aria-label="Not supported: iOS and iPadOS">
+            <p class="panel-kicker">Not supported</p>
+            <h3>iOS / iPadOS</h3>
+            <p>
+              There is no official Granny Legacy Mobile build for iPhone or iPad. An Android
+              <code>.apk</code> cannot be installed on iOS, and random “IPA” download sites are
+              not a safe substitute.
+            </p>
+            <p class="fine-print">
+              If you have an iPhone but an Android device or Chromebook available, use that
+              device for the game.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="performance" id="performance" aria-labelledby="performance-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-number">05 / Performance</p>
+          <h2 id="performance-title">Make it smooth on modest hardware.</h2>
+          <p class="section-lede">
+            Granny Legacy Mobile is designed to be playable on low-end Android devices, but a
+            Chromebook's Android container adds another layer. These settings are the first
+            things to adjust if the frame rate drops.
+          </p>
+        </div>
+
+        <div class="perf-grid">
+          <div class="perf-card">
+            <h3>In-game settings</h3>
+            <dl class="setting-list">
+              <div><dt>Graphics quality</dt><dd>Start Low; move to Medium only if the game holds a steady frame rate.</dd></div>
+              <div><dt>Resolution</dt><dd>Lower the internal resolution if the image looks soft but smooth; a stable 30 fps beats a stuttering high resolution.</dd></div>
+              <div><dt>Shadows</dt><dd>Off or low. Dynamic shadows are expensive on integrated GPUs.</dd></div>
+              <div><dt>Motion blur / depth of field</dt><dd>Off. They add little to gameplay and cost fill rate.</dd></div>
+              <div><dt>Chromatic aberration / film effects</dt><dd>Off on low-end devices.</dd></div>
+              <div><dt>VSync / frame cap</dt><dd>If the game offers a cap, 30 fps can be gentler than an unstable 60. Test both.</dd></div>
+            </dl>
+          </div>
+          <div class="perf-card">
+            <h3>System habits</h3>
+            <ul class="check-list">
+              <li>Close other browser tabs and Android apps while playing.</li>
+              <li>Keep the Chromebook plugged in; battery saver can throttle the CPU.</li>
+              <li>Let the device cool down if it becomes hot to the touch; thermal throttling is normal.</li>
+              <li>Keep at least 10% of storage free — updates and shader caches need room.</li>
+              <li>Update ChromeOS and the Android runtime; older containers can have compatibility bugs.</li>
+              <li>Use a stable Wi-Fi connection for downloads; interrupted APKs won't install.</li>
+            </ul>
+            <div class="callout compact">
+              <p>
+                If performance is still poor after the lowest preset, the device may be at the
+                edge of what the Android runtime can handle. A dedicated Android tablet or phone
+                will usually give a smoother experience.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="platforms" id="troubleshooting" aria-labelledby="troubleshooting-title">
+      <div class="wrap">
+        <div class="section-heading split">
+          <div>
+            <p class="section-number">06 / Troubleshooting</p>
+            <h2 id="troubleshooting-title">When something doesn't start.</h2>
+          </div>
+          <p class="section-lede">
+            Most installation problems come down to permissions, storage, or a first-run wait.
+            Work through these before assuming the download is bad.
+          </p>
+        </div>
+
+        <div class="platform-grid">
+          <article class="platform-card">
+            <h3>“App not installed”</h3>
+            <p>
+              This usually means the package installer blocked an unknown source, or the APK
+              conflicts with an existing copy. Check <strong>Install unknown apps</strong> for
+              Files/Chrome, then try again. If you already have a different build installed,
+              uninstall it first — but don't mix APKs from different sources.
+            </p>
+          </article>
+          <article class="platform-card">
+            <h3>The installer doesn't open</h3>
+            <p>
+              Open the Files app, go to <strong>Downloads</strong>, and tap the APK again. If
+              nothing happens, use the file's <strong>Open with</strong> menu and choose
+              <strong>Package Installer</strong>. On some Chromebooks the file is under
+              <em>My files</em> rather than <em>Downloads</em>.
+            </p>
+          </article>
+          <article class="platform-card">
+            <h3>Black screen or stuck logo</h3>
+            <p>
+              First launch can take a minute or two while the game prepares shaders and local
+              data. Wait before force-closing. If it never progresses, restart the Chromebook,
+              check for ChromeOS updates, and confirm you have several gigabytes free.
+            </p>
+          </article>
+          <article class="platform-card">
+            <h3>Crash on launch</h3>
+            <p>
+              Free up storage (the APK plus game data can need 2–3 GB), update the Android runtime
+              through ChromeOS updates, and close background apps. If it still crashes, reinstall
+              the official APK once; if that fails, the device may be below the game's practical
+              requirements.
+            </p>
+          </article>
+          <article class="platform-card">
+            <h3>Low frame rate or stutter</h3>
+            <p>
+              Drop one graphics tier, lower the resolution, and turn off motion blur, depth of
+              field, and heavy shadows. Close other tabs, plug in the charger, and give the
+              device a few minutes to cool. A stable 30 fps is better than an unstable 60.
+            </p>
+          </article>
+          <article class="platform-card">
+            <h3>Download won't start</h3>
+            <p>
+              GameJolt may require a free sign-in before offering the file. Confirm you are on
+              the official page and choosing the Android/Mobile build, not the PC executable.
+              A stable Wi-Fi connection and a full browser download (rather than a download
+              manager that renames the file) avoid most interrupted installs.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="versions" id="versions" aria-labelledby="versions-title">
+      <div class="wrap">
+        <div class="section-heading split">
+          <div>
+            <p class="section-number">06 / Version</p>
+            <h2 id="versions-title">Which build is current?</h2>
+          </div>
+          <p class="section-lede">
+            As of December 15, 2026, the latest official mobile build is <strong>v1.3.3</strong>.
+            The PC release is on its <strong>1.9.x</strong> line. Version numbers do not always move
+            in lockstep between platforms.
+          </p>
+        </div>
+
+        <div class="version-grid">
+          <article class="version-card">
+            <p class="panel-kicker">Mobile · current</p>
+            <p class="version-number">v1.3.3</p>
+            <p class="version-date">Released September 28, 2026</p>
+            <p>
+              This is the build to use unless GameJolt shows a newer Android file. It belongs to the
+              same content line as the PC 1.9.2 release, but mobile and PC builds are not identical:
+              some options, effects, or fixes may land on one platform before the other.
+            </p>
+          </article>
+          <article class="version-card">
+            <p class="panel-kicker">PC · reference</p>
+            <p class="version-number">v1.9.2</p>
+            <p class="version-date">Current PC line</p>
+            <p>
+              The PC version is the Steam-required build. If you are installing on a Chromebook,
+              the Android APK is the relevant one; the Steam requirement does not apply to the
+              mobile build.
+            </p>
+          </article>
+          <article class="version-card">
+            <p class="panel-kicker">How to confirm</p>
+            <p class="version-number">Check the file</p>
+            <p>
+              The GameJolt page labels the release. If the page shows a newer version than v1.3.3,
+              use the newest Android file — the install steps here do not change. Avoid mixing
+              files from different sources or versions; that can cause signature conflicts.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-heading">
+            <p class="section-number">08 / Questions</p>
+          <h2 id="faq-title">Straight answers.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Can I play Granny Legacy in the Chrome browser?</summary>
+            <p>
+              Not with this APK. Chrome doesn't execute Android packages, and there is no official
+              WebGL/HTML5 build of Granny Legacy Mobile. A Chrome tab can host a guide, a launcher,
+              or a separate web game — it can't run the Android binary. On a Chromebook with Android
+              app support, the game runs in the Android container instead.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is this website official?</summary>
+            <p>
+              No. This is an independent, fan-made compatibility guide. Granny Legacy was created by
+              OmGi and distributed through GameJolt; the original Granny was created by DVloper.
+              This site is not affiliated with, endorsed by, or sponsored by them. It links to
+              their official download page and does not host or modify the game.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Where exactly do I get the APK?</summary>
+            <p>
+              From the official GameJolt page: <a href="https://gamejolt.com/games/grannylegacy/1011593" target="_blank" rel="noopener noreferrer">gamejolt.com/games/grannylegacy/1011593</a>.
+              Choose the Android/Mobile build. If the page asks you to sign in, create a free
+              GameJolt account. Avoid third-party APK mirrors and “modded” builds.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why doesn't the repository contain the APK?</summary>
+            <p>
+              Two reasons. First, the APK is roughly 200 MB and is copyrighted by the game's
+              creator; this guide doesn't redistribute or modify it. Second, a Git repository is the
+              wrong place for a large binary that changes with every release. Linking to the
+              official download keeps the guide current and the repository small.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does the mobile version need Steam?</summary>
+            <p>
+              The Android build is distributed as a standalone mobile app and does not need the
+              Steam version of Granny. The Steam requirement applies to the PC release of Granny
+              Legacy, which runs the original Granny in the background. Don't confuse the two
+              downloads on the GameJolt page.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>My Chromebook doesn't have Android apps. What now?</summary>
+            <p>
+              The APK has no native path on that device. Options are: use a different Android
+              phone/tablet, or run a Linux-based Android emulator (for example Waydroid or an
+              Android Studio emulator) if your Chromebook's Linux environment supports it. Those
+              setups are outside this guide and aren't guaranteed on low-end hardware.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will it run on a school-managed Chromebook?</summary>
+            <p>
+              It depends on the administrator. Managed devices can hide Google Play Store, block
+              “install unknown apps”, or disable ADB. The Files and ADB instructions in this guide
+              may be unavailable. Ask your school's IT administrator before trying to bypass
+              device policy.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I update to a new version?</summary>
+            <p>
+              Download the newer official APK and install it the same way. Android will usually
+              offer <strong>Update</strong> rather than a second copy, as long as the APK is signed
+              by the same developer. If Android reports a signature conflict, uninstall the old
+              copy first — but note that uninstalling may remove local save data.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is the APK safe?</summary>
+            <p>
+              Download only from the official GameJolt page. The APK should be signed by the game's
+              developer; the installer will show the app name and publisher. Treat “unlimited coins”,
+              “mod menu”, or “premium unlocked” APKs as unsafe: they're unofficial modifications
+              and are a common source of malware.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it work offline?</summary>
+            <p>
+              After installation, the game itself can be played without a network connection.
+              GameJolt login, achievement sync, and downloads require connectivity. If the game
+              offers cloud saves, those also need a network; local saves remain on the device.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="credits" id="credits" aria-labelledby="credits-title">
+      <div class="wrap credits-grid">
+        <div>
+            <p class="section-number">09 / Credits</p>
+          <h2 id="credits-title">The real game, clearly attributed.</h2>
+          <p>
+            <strong>Granny Legacy</strong> is a fan-made survival-horror remake created by
+            <strong>OmGi</strong> and distributed through <strong>GameJolt</strong>. It is based on
+            <strong>Granny</strong>, created by <strong>DVloper</strong>. This guide is an
+            independent resource; it is not part of the game's development and does not speak for
+            its creators.
+          </p>
+        </div>
+        <div class="credit-note">
+          <p><strong>No APK is hosted here.</strong> The download button goes to the official
+            GameJolt page. This site does not re-pack, patch, re-sign, or redistribute the game.</p>
+          <p>
+            All trademarks and game assets belong to their respective owners. If you're the rights
+            holder and want this guide changed or removed, contact the repository owner.
+          </p>
+          <p class="fine-print">
+            Built as a static, dependency-free site. No analytics, no third-party trackers, no
+            game files.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <path d="M4 15 16 5l12 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M7 15v12h18V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="16" cy="21" r="2.4" fill="#c64b36"/>
+          </svg>
+        </span>
+        <div>
+          <strong>Granny Legacy Mobile</strong>
+          <span>Chromebook &amp; Android install guide</span>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#reality">The reality</a>
+        <a href="#install">Install</a>
+        <a href="#performance">Performance</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#faq">FAQ</a>
+        <a href="./CHROMEBOOK-SETUP.txt">Plain-text guide (.txt)</a>
+        <a href="https://gamejolt.com/games/grannylegacy/1011593" target="_blank" rel="noopener noreferrer">Official GameJolt page</a>
+      </nav>
+      <div class="footer-install">
+        <button class="text-button" id="install-app" type="button" hidden>Add this guide to your device</button>
+      </div>
+      <p class="footer-legal">Not affiliated with OmGi, DVloper, or GameJolt. Trademarks belong to their owners. <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

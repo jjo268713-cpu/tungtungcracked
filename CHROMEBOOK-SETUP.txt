@@ -1,0 +1,247 @@
+GRANNY LEGACY MOBILE - CHROMEBOOK SETUP GUIDE
+================================================
+
+Verified against the official GameJolt release page on 2026-12-15.
+Latest official Android build: v1.3.3 (released 2026-09-28).
+Current PC line: v1.9.2.
+
+This plain-text file is the companion to the website at
+https://jjo268713-cpu.github.io/tungtungcracked/ .
+The same instructions appear in the "Install" and "Chromebook" sections.
+
+
+0. WHAT THIS FILE IS - AND WHAT IT IS NOT
+-----------------------------------------
+Granny Legacy Mobile is distributed by OmGi on GameJolt as an Android APK.
+This guide explains how to install that official APK on a Chromebook that
+has Android app support, or on an Android phone/tablet.
+
+It does NOT:
+  - bundle, mirror, modify, or re-sign the APK;
+  - turn the APK into a Chrome extension or a web page;
+  - replace the official GameJolt download with a third-party copy.
+
+Chrome cannot execute an Android APK. A Chrome tab has no Android runtime.
+On a Chromebook, the APK runs in the Android compatibility container (ARC),
+which is a separate environment from Chrome. That is the supported path.
+
+
+1. BEFORE YOU START
+-------------------
+Required:
+  - A Chromebook with Android app support (Google Play Store / Android
+    runtime), or an Android phone/tablet.
+  - About 2.5 GB of free storage. The APK is roughly 200 MB; the game
+    adds data and shader caches after first launch.
+  - A stable Wi-Fi connection and the charger.
+  - The official download page:
+    https://gamejolt.com/games/grannylegacy/1011593
+
+Optional:
+  - A GameJolt account, if you want to sync achievements or cosmetic
+    unlocks. Playing does not require an account.
+
+Important: the GameJolt page hosts both the PC and Android releases. Choose
+the Android/Mobile file ending in .apk. The PC files are Windows
+executables or archives and require the original Granny on Steam.
+
+
+2. DEVICE MATRIX
+-----------------
+Device / situation                     Can run the APK?   Recommended method
+-----------------------------------------------------------------------
+Chromebook with Play Store / Android   Yes                Files app (section 3)
+runtime
+Chromebook with Linux + Android        Yes, via ADB       ADB (section 4)
+runtime
+Chromebook without Android runtime     No                 Android phone/tablet or
+                                                            a Linux-based emulator
+Android phone / tablet                 Yes                Files/Downloads app (section 3)
+iPhone / iPad                          No                 No official iOS build
+Windows / macOS                        No                 Android emulator only
+Managed/school device                  Often blocked      Ask the administrator first
+
+3. METHOD A - FILES APP (RECOMMENDED)
+-------------------------------------
+1. Open the official GameJolt page in Chrome:
+   https://gamejolt.com/games/grannylegacy/1011593
+
+2. Sign in if GameJolt asks. Select the Android/Mobile build and download
+   the .apk file. Do not choose the PC .exe or archive.
+
+3. Open Settings -> Apps -> Google Play Store -> Manage Android preferences
+   -> Apps -> Special app access -> Install unknown apps.
+   Choose Files (or Chrome, depending on where you downloaded it) and set it
+   to "Allow".
+
+4. Open the Files app and go to Downloads.
+
+5. Tap the granny-legacy-*.apk file. The Android package installer opens.
+
+6. Review the app name and permissions, then tap Install.
+
+7. When installation finishes, tap Open, or find Granny Legacy in the
+   ChromeOS launcher / Android app drawer.
+
+If the installer does not open, use the APK's "Open with" menu and choose
+"Package Installer". On some ChromeOS versions the file appears under
+"My files" instead of "Downloads".
+
+
+4. METHOD B - ADB (ADVANCED FALLBACK)
+------------------------------------
+Use this only if the Files app route is blocked. It requires a Chromebook
+with both Linux and the Android runtime. It does not require Developer
+Mode and does not wipe the device.
+
+1. Enable Linux: Settings -> Advanced -> Developers -> Linux development
+   environment. Complete the setup and restart if asked.
+
+2. Enable Android debugging: Settings -> Developers -> Develop Android apps,
+   turn on "ADB debugging", and restart when prompted.
+
+3. Open the Terminal app (the penguin icon).
+
+4. Install the platform tools:
+   sudo apt update && sudo apt install -y adb
+
+5. Connect to the ChromeOS Android container:
+   adb connect arc
+   Approve the debugging prompt on the Chromebook screen.
+
+6. Confirm the connection:
+   adb devices
+   You should see a device entry (often named arc or a similar identifier).
+
+7. Move the APK into the Linux files area. In the Files app, copy the APK
+   from Downloads into the Linux files section, or use a path that is
+   visible to Linux.
+
+8. Install it, replacing the filename with the actual one:
+   adb install -r ~/LinuxFiles/Downloads/granny-legacy.apk
+
+   If you are unsure of the filename, find it first:
+   find ~/LinuxFiles -iname '*granny*legacy*.apk'
+
+9. Launch Granny Legacy from the ChromeOS launcher.
+
+Notes:
+  - "adb install -r" replaces an existing installation while keeping data.
+  - If Android reports a signature conflict, uninstall the old copy first.
+    Do not mix APKs from different sources.
+  - Do not use Developer Mode just for this. Developer Mode erases local
+    data and is unnecessary for the Files or ADB routes.
+  - A school-managed Chromebook may disable ADB entirely.
+
+
+5. METHOD C - LINUX EMULATOR (FALLBACK ONLY)
+--------------------------------------------
+If your Chromebook has no Android runtime, the APK cannot run natively.
+A Linux-based Android emulator (Waydroid, Android Studio's emulator, or a
+similar environment) may work, but these setups are hardware-dependent and
+are not covered by this guide. They can be slow on low-end Chromebooks and
+may not have GPU acceleration. Prefer an Android phone/tablet when possible.
+
+
+6. FIRST LAUNCH AND CHROMEBOOK PERFORMANCE
+-------------------------------------------
+On first launch, give the game a minute. It may prepare shaders and local
+data; a black screen for 30-60 seconds can happen. A black screen that never
+resolves is different - restart and check storage.
+
+Inside the game, start with the lowest graphics preset. Then adjust:
+  - Graphics quality: Low first; Medium only if the frame rate is steady.
+  - Resolution: lower it if the image is soft but smooth.
+  - Shadows: Off or low.
+  - Motion blur, depth of field, chromatic aberration: Off.
+  - VSync / frame cap: if the game offers a cap, test 30 fps vs 60 fps.
+  - Background apps: close other tabs and Android apps while playing.
+  - Power: keep the Chromebook plugged in; battery saver can throttle the CPU.
+  - Heat: if the device becomes hot, let it cool; thermal throttling is normal.
+
+Menu names vary between builds. Look for equivalents rather than exact labels.
+
+
+7. TROUBLESHOOTING
+------------------
+App not installed:
+  Check "Install unknown apps" for Files/Chrome. If an older or different
+  build is already installed, uninstall it first. Do not mix APKs from
+  different sources.
+
+Installer does not open:
+  Open Files -> Downloads and tap the APK again. Use "Open with" ->
+  "Package Installer". Check that the file actually ends in .apk and was not
+  renamed by a download manager.
+
+Black screen / stuck logo:
+  Wait 1-2 minutes on first launch. Restart the Chromebook. Check for
+  ChromeOS updates. Confirm several gigabytes of free storage.
+
+Crash on launch:
+  Free 2-3 GB, close background apps, update ChromeOS, and reinstall the
+  official APK once. If it still crashes, the device may be below the game's
+  practical requirements.
+
+Low frame rate or stutter:
+  Drop one graphics tier, lower the resolution, and disable motion blur,
+  depth of field, and heavy shadows. Close other tabs, plug in the charger,
+  and let the device cool.
+
+Download will not start:
+  GameJolt may require a free sign-in. Confirm you are on the official page
+  and choosing the Android/Mobile build, not the PC executable. Use a stable
+  connection and a normal browser download.
+
+App opens then immediately closes:
+  Check storage, update ChromeOS/Android runtime, and reinstall the official
+  APK. Avoid "modded" or "unlimited coins" builds; they are not the
+  official game and can be unsafe.
+
+Where are saves stored?
+  Local saves live in the app's private storage on the device. Uninstalling
+  the app can remove them. GameJolt login may sync achievements/cosmetics;
+  it is not a substitute for backing up local saves.
+
+
+8. VERIFICATION CHECKLIST
+--------------------------
+After installation, confirm:
+  [ ] The game launches from the launcher without opening a browser tab.
+  [ ] Movement and looking work with the touch controls.
+  [ ] Picking up an item and opening a door works.
+  [ ] The game saves and exits cleanly (or offers an in-game save).
+  [ ] The frame rate is stable enough at the lowest preset.
+  [ ] The device does not become uncomfortably hot during a short session.
+  [ ] The APK was downloaded from the official GameJolt page, not a mirror.
+
+These checks are about the device and the official build; they do not
+certify every Chromebook model. Hardware varies widely.
+
+
+9. UPDATING
+-----------
+When a new official mobile version appears on GameJolt:
+  1. Download the new .apk from the official page.
+  2. Install it the same way. Android will usually offer "Update".
+  3. If the installer reports a signature conflict, uninstall the old copy
+     first. Uninstalling may remove local saves, so do that only if
+     necessary.
+
+Do not update from a third-party APK site.
+
+
+10. SAFETY AND LEGAL NOTES
+--------------------------
+Download only from the official GameJolt page:
+https://gamejolt.com/games/grannylegacy/1011593
+
+Granny Legacy was created by OmGi and distributed through GameJolt. The
+original Granny was created by DVloper. This guide is an independent,
+fan-made resource; it is not affiliated with, endorsed by, or sponsored
+by those creators. All trademarks and game assets belong to their
+respective owners.
+
+This repository does not host the APK. It links to the official download
+so that the guide stays current and the game files remain with the
+publisher. Do not redistribute the APK as if it were your own build.
